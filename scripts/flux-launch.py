@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import launch_config  # noqa: E402  (the base image's module)
 import flux_settings  # noqa: E402
+import flux_steam  # noqa: E402
 
 _build_config = launch_config.build_config
 
@@ -28,6 +29,12 @@ def build_config(env, base_config):
 
 
 launch_config.build_config = build_config
+
+# Before the launcher's SteamCMD runs: its depotcache goes on the install volume (see flux_steam.py).
+try:
+    flux_steam.link_depotcache()
+except Exception as err:  # the update still works for a build whose manifest Steam hands out
+    print(f"flux: could not keep SteamCMD's depotcache on the install volume ({err})", flush=True)
 
 if os.environ.get("ARMA_CONFIG", "docker_generated") != "docker_generated":
     print("flux-settings: ARMA_CONFIG names a config file, so flux-settings.json is not used", flush=True)

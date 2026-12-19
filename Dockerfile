@@ -19,7 +19,7 @@ RUN apt-get update -y && \
     apt-get upgrade -y --no-install-recommends && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
-COPY scripts/flux_settings.py scripts/flux_schedule.py scripts/flux-launch.py scripts/flux-run.py /opt/flux/
+COPY scripts/flux_settings.py scripts/flux_schedule.py scripts/flux_steam.py scripts/flux-launch.py scripts/flux-run.py /opt/flux/
 RUN chmod 0755 /opt/flux/flux-launch.py /opt/flux/flux-run.py
 
 ENV FLUX_IMAGE_VERSION=${FLUX_IMAGE_VERSION}

@@ -21,6 +21,11 @@ docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable -x tests/*.sh 
   `__main__`. Everything else is the base image's.
 - `scripts/flux_settings.py`: the SCHEMA and the merge. **The hub's panel has the same list** (the
   Settings tab in games-website `src/games/arma-reforger/`): change both together.
+- `scripts/flux_steam.py`: links SteamCMD's depotcache (`~/Steam/depotcache` in the base image) to
+  `/reforger/flux-steam/depotcache` on the install volume, run by `flux-launch.py` before the base launcher's
+  SteamCMD. Steam refuses an anonymous login every depot manifest but the public one's, so an update from an
+  installed build needs that build's manifest kept, or it ends "state is 0x6". The base's update (`app_update
+  ... validate`, in `/app/launch.py`) is not ours to change: no 0x6 fallback here.
 - `scripts/flux_schedule.py`: `FLUX_RESTART_TIME` parsing.
 
 ## Things that will bite you

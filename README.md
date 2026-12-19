@@ -37,6 +37,10 @@ the same SIGTERM as a stop (the server saves and exits), then starts it again, w
 SteamCMD updates the game. A launcher that dies on its own ends the container with its exit code, as in
 the base image. The game has no broadcast command, so players are not warned in chat.
 
+### SteamCMD's depotcache on the install volume
+
+SteamCMD updates an installed build from that build's depot manifest, and Steam refuses an anonymous login every manifest but the public branch's current one. The base image keeps SteamCMD's depotcache in the container layer, so a re-created container lost it and an update could end `state is 0x6`. `~/Steam/depotcache` is now a link to `/reforger/flux-steam/depotcache`, beside the install (existing manifests are kept).
+
 ### Defaults
 
 `ARMA_MAX_FPS=60`, `ARMA_PARAMS=-loadSessionSave` and `PERSISTENCE_AUTO_SAVE_INTERVAL=10` are image

@@ -50,6 +50,7 @@ check "join queue" "10" "$(get 'd["operating"]["joinQueue"]["maxSize"]')"
 check "rcon clients" "3" "$(get 'd["rcon"]["maxClients"]')"
 check "bind port untouched" "2001" "$(get 'd["bindPort"]')"
 check "persistence autosave from the image default" "10" "$(get 'd["game"]["gameProperties"]["persistence"]["autoSaveInterval"]')"
+check "depotcache is linked to the install volume" "/reforger/flux-steam/depotcache" "$(readlink "${HOME}/Steam/depotcache")"
 check "banner printed" "1" "$(grep -c 'server image by FluxCloud' /tmp/run.log)"
 check "a stop is forwarded and saves first" "1" "$(grep -c 'fake-server saved' /tmp/run.log)"
 
