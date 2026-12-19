@@ -59,3 +59,4 @@ A change to what the image does bumps `VERSION` and gets a line below.
 ## Versions
 
 - **1.0.0**: `flux-settings.json`, `FLUX_RESTART_TIME`, image defaults.
+- **1.0.1** (2026-12-19): game updates after a re-created container: SteamCMD's depotcache (`/root/Steam/depotcache`, used by the base image's launcher) is kept on the install volume (`/reforger/flux-steam/depotcache`). Link only: the update loop is the base image's.
